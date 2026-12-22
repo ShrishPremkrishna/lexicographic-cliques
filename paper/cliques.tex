@@ -1,0 +1,250 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,hmargin=1.05in,vmargin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Graphs with lexicographic cliques and off-diagonal hypergraph Ramsey numbers},pdfauthor={Shrish Premkrishna}}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newcommand{\eps}{\varepsilon}
+\renewcommand{\labelenumi}{(\roman{enumi})}
+
+\title[Lexicographic cliques and hypergraph Ramsey numbers]{Graphs with lexicographic cliques and off-diagonal hypergraph Ramsey numbers}
+\author{Shrish Premkrishna}
+\date{December 22, 2026}
+\subjclass[2020]{Primary 05C55, 05C65; Secondary 05D10, 05D40, 05B07}
+\keywords{off-diagonal Ramsey number, hypergraph, lexicographic power, Fano plane, Erd\H{o}s--Rogers function}
+\thanks{Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International}.}
+
+\begin{document}
+\begin{abstract}
+For an $r$-uniform hypergraph $H$, let $R(H,n)$ be the least $N$ such that every $r$-uniform hypergraph on $N$ vertices contains $H$ or an independent set of size $n$. Conlon, Fox, Gunby, He, Mubayi, Suk, Verstra\"ete and Yu conjectured for $r=3$, and proposed for all $r$, that $R(H,n)$ is polynomial in $n$ only if $H$ embeds in a lexicographic power of a single edge. This was recently proved by Gishboliner, Hajebi and Li and by Hajebi. We show that
+\[
+ R(H,n)\ge\exp\Bigl(c_r\frac{(\log n)^2}{\log\log n}\Bigr)
+\]
+for all $r$-uniform $H$ that do not embed in such a power and in which every two vertices lie in a common edge, and that one hypergraph gives this bound for all these $H$ at once. The bound also holds for the Fano plane minus a line, the smallest linear triple system whose Ramsey number is not polynomial. Here Conlon, He, Nie and Post proved the upper bound $\exp(C(\log n)^2)$. The proof constructs a graph in which every clique, of any size, has a lexicographic structure.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $r\ge3$. All hypergraphs in this paper are $r$-uniform. A set of vertices is \emph{independent} if it contains no edge. For a fixed hypergraph $H$ let $R(H,n)$ be the least $N$ such that every hypergraph on $N$ vertices contains a copy of $H$, not necessarily induced, or an independent set of size $n$. For graphs the corresponding number is always polynomial in $n$. For $r\ge3$ it can grow polynomially, exponentially, or in between. Which $H$ have a polynomial Ramsey number, and how large is $R(H,n)$ for the others?
+
+The first question goes back to Erd\H{o}s and Hajnal~\cite{EH72} and has recently been answered. The \emph{lexicographic power} $F^m$ of a hypergraph $F$ has the vertex set $V(F)^m$, and $r$ words form an edge of $F^m$ if they agree up to some position and their letters in the next position form an edge of $F$. If $H$ embeds in a lexicographic power of a single edge, then $R(H,n)$ is polynomial in $n$. For $r=3$ this is due to Erd\H{o}s and Hajnal, and their method works for all $r$. Conlon, Fox, Gunby, He, Mubayi, Suk, Verstra\"ete and Yu~\cite{CFGHMSVY} conjectured the converse for $r=3$ and proposed it for all $r$ in their Section~4. It was proved by Gishboliner, Hajebi and Li, for all $r$ in version~2 of~\cite{GHL} and for $r=3$ in version~3, and by Hajebi~\cite{Hajebi} for all $r$.
+
+This paper is about the second question. We say that $H$ \emph{covers pairs} if every two vertices of $H$ lie in a common edge. Steiner systems are examples. All logarithms are natural.
+
+\begin{theorem}\label{thm:pairs}
+For every $r\ge3$ there is $c>0$ such that for all sufficiently large $n$ there is an $r$-uniform hypergraph $G$ with the following properties.
+\begin{enumerate}
+\item $G$ has at least $\exp\bigl(c(\log n)^2/\log\log n\bigr)$ vertices and no independent set of size $n$.
+\item Every hypergraph that covers pairs and has a copy in $G$ embeds in a lexicographic power of an edge.
+\end{enumerate}
+In particular
+\[
+ R(H,n)\ge\exp\Bigl(c\,\frac{(\log n)^2}{\log\log n}\Bigr)
+\]
+for every $r$-uniform $H$ that covers pairs and does not embed in a lexicographic power of an edge. Here $c$ and the meaning of ``sufficiently large'' do not depend on $H$.
+\end{theorem}
+
+For example, a Steiner triple system on $v$ points embeds in a lexicographic power of an edge only if $v$ is a power of~$3$ (Section~\ref{sec:remarks}). So the theorem applies to the Steiner triple systems of all other orders, the first of which are $7$, $13$ and $15$.
+
+The smallest linear triple system that does not embed in a lexicographic power of an edge is the Fano plane minus a line~\cite[Section~2]{CHNP}. We denote it by $F^-$. Its vertices are $1,2,3,4,a,b,c$ and its edges are
+\begin{equation}\label{eq:fano}
+ a12,\quad a34,\quad b13,\quad b24,\quad c14,\quad c23 .
+\end{equation}
+It does not cover the pairs $ab$, $ac$ and $bc$, but the same hypergraph $G$ works.
+
+\begin{theorem}\label{thm:fano}
+There is $c>0$ such that $R(F^-,n)\ge\exp\bigl(c(\log n)^2/\log\log n\bigr)$ for all sufficiently large~$n$.
+\end{theorem}
+
+\subsection*{Upper bounds}
+% If the upper bound for F^- is improved, change this paragraph, the abstract and Question 1.
+The upper bound $R(F^-,n)\le\exp(C(\log n)^2)$ is due to Conlon, He, Nie and Post~\cite[Theorem~1.8]{CHNP}. So $\log R(F^-,n)$ is now known up to a factor of order $\log\log n$. For the Fano plane itself the upper bound in~\cite{CHNP} is $\exp((\log n)^{O(1)})$, and Theorem~\ref{thm:pairs} gives the same lower bound as for~$F^-$.
+
+For $r=3$ the bound in Theorem~\ref{thm:pairs}(i) is also close to the best possible for a single $G$ with property~(ii). Indeed, there is a triple system $T$ on ten vertices that covers pairs, does not embed in a lexicographic power of an edge, and satisfies $R(T,n)\le\exp(C(\log n)^2)$. The last property follows from another result in~\cite{CHNP}. We describe $T$ in Section~\ref{sec:remarks}. Since $G$ does not contain $T$, it has fewer than $\exp(C(\log n)^2)$ vertices. For individual $H$ the number $R(H,n)$ can be much larger. It is at least $\exp(\Omega(n^{2/3}))$ for the complete triple system on four vertices~\cite[Theorem~1.2]{CFGHMSVY}, and stronger bounds are known in that case.
+
+\subsection*{Earlier lower bounds}
+If $H$ has $h$ edges and does not embed in a lexicographic power of an edge, then $R(H,n)\ge\exp(c(\log n)^{1+1/h})$, where $c$ depends on $h$ and $r$. This is Corollary~1.3 in version~2 of~\cite{GHL} and Corollary~2.5 in~\cite{Hajebi}. Version~3 of~\cite{GHL} has the exponent $1+1/(6h)$ for $r=3$. These papers do not try to optimize the exponent. The exponent $1+1/h$ is $7/6$ for $F^-$ and $8/7$ for the Fano plane, and for Steiner triple systems it tends to $1$ when the number of points grows. Theorems~\ref{thm:pairs} and~\ref{thm:fano} replace it by~$2-o(1)$.
+
+Exponents close to $2$ were known for some triple systems that are not linear. Two edges of a triple system are in the same \emph{tight component} if they are joined by a sequence of edges in which consecutive edges share two vertices. If a triple system has at most two tight components and does not embed in a lexicographic power of an edge, then $R(H,n)\ge\exp(c(\log n)^2)$ by~\cite[Theorem~1.3]{CFGHMSVY}. This is sharp for a triple system with six vertices and five edges found by He, Nie, Post and Verstra\"ete~\cite{HNPV}. For at most four components Conlon, He, Nie and Post proved the bound $\exp(c(\log n)^2/\log\log n)$, which has the form of ours, and for five components $\exp(c(\log n)^{3/2}/(\log\log n)^{1/2})$~\cite[Theorem~1.6]{CHNP}. In each case one hypergraph gives the bound for all these $H$ at once~\cite[Theorem~2.6]{CHNP}.
+In~\cite[Corollary~2.1.2]{CHNP} they also give $\exp(c(\log n)^2)$ for all triple systems without a certain type of quotient. For $r\ge4$ they prove $\exp(c(\log n)^{1+1/(t-1)})$ if $H$ has at most $t$ components in the same sense, where $t\ge2$ is smaller than the least number of edges of a linear $r$-uniform hypergraph that does not embed in a lexicographic power of an edge~\cite[Theorem~5.5]{CHNP}. For $t=2$ this is $\exp(c(\log n)^2)$, which is stronger than our bound. In a linear triple system every edge is a tight component by itself. There $F^-$, with six edges, is the first case that these methods do not reach. So for $r=3$ the main new cases of Theorem~\ref{thm:pairs} are Steiner triple systems, above all the Fano plane and others that are not very large. For linear triple systems with many vertices Conlon, Fox, Gunby, He, Mubayi, Suk and Verstra\"ete~\cite[Theorem~1.4]{CFGHMSV} had given the first superpolynomial examples, and the power of $\log n$ in the exponent can be arbitrarily large for them. He, Nie, Wigderson and Yu~\cite{HNWY} found linear hypergraphs with much faster growth for every $r\ge4$.
+
+Without a condition on pairs, a single hypergraph as in Theorem~\ref{thm:pairs} cannot exist. It was observed in version~2 of~\cite{GHL}, after Corollary~1.4, and in~\cite[after Corollary~2.5]{Hajebi} that the hypergraphs that do not embed in a lexicographic power of an edge cannot all be avoided at once on more than $n^2$ vertices.
+
+\subsection*{Copies of a hypergraph in place of edges}
+Let $F$ be a fixed hypergraph with at least one edge. He and Nie~\cite{HN} asked when one can avoid $H$ on a superpolynomial number of vertices such that every $n$ vertices contain not only an edge, but a copy of~$F$. This is a problem of Erd\H{o}s--Rogers type. Its answer is the same with lexicographic powers of $F$ in place of those of an edge. This was conjectured in~\cite{HN} and proved in~\cite{Hajebi}, again with the exponent $1+1/h$. Our construction gives the following. It is not comparable with that result, which has no condition on pairs but depends on the number $h$ of edges. If any two edges of $H$ are joined by a sequence of edges in which consecutive edges share two vertices, and $H$ has no homomorphism to $F$, then much more is known, see~\cite[Theorem~1.2]{HN} and Dai and Lin~\cite{DL}.
+
+\begin{theorem}\label{thm:F}
+Let $F$ be an $r$-uniform hypergraph with at least one edge. There is $c>0$ such that for all sufficiently large $n$ there is an $r$-uniform hypergraph $G$ on at least $\exp(c(\log n)^2/\log\log n)$ vertices in which every $n$ vertices contain an induced copy of $F$, and such that every hypergraph that covers pairs and has a copy in $G$ embeds in a lexicographic power of $F$.
+\end{theorem}
+
+Theorem~\ref{thm:pairs} is the case in which $F$ is a single edge.
+
+\subsection*{The idea}
+Hajebi's proof constructs directed hypergraphs in which every small set of edges looks like a part of a lexicographic power. How small it has to be determines the exponent $1+1/h$. We construct a graph instead, which records only the pairs of vertices in an edge and their roles, and control its cliques, whatever their size. A copy of a hypergraph that covers pairs is such a clique. This is why the proof works for these hypergraphs, and it is also its limit: for sparse linear hypergraphs in general, Question~2 in Section~\ref{sec:remarks} remains open.
+
+Let $Q$ be a finite set, whose elements we call \emph{roles}. A \emph{role graph} over $Q$ is a graph together with an ordered pair $\lambda(x,y)=(a,a')$ of different roles for any two adjacent vertices $x,y$, such that $\lambda(y,x)=(a',a)$. We say that $x$ has the role $a$ on the edge $xy$ and $y$ has the role $a'$. A vertex may have different roles on different edges. A clique $K$ is \emph{lexicographic} if one can give its vertices words of the same length over $Q$ such that for any two $x,y\in K$ the words differ, and $\lambda(x,y)$ is the pair of the letters of $x$ and $y$ in the first position in which they differ.
+
+\begin{theorem}\label{thm:host}
+Let $|Q|\ge2$. There is $c>0$ such that for all sufficiently large $n$ there is a role graph over $Q$ on at least $\exp(c(\log n)^2/\log\log n)$ vertices with the following properties.
+\begin{enumerate}
+\item Every $n$ vertices contain vertices $x_a$, $a\in Q$, such that $\lambda(x_a,x_{a'})=(a,a')$ for all $a\ne a'$.
+\item Every clique is lexicographic.
+\end{enumerate}
+\end{theorem}
+
+If $Q$ is the vertex set of a single edge, then the sets $\{x_a\}$ in~(i) become the edges of $G$. A copy of a hypergraph that covers pairs is a clique, and by~(ii) it embeds in a lexicographic power.
+
+The random part of the proof is taken from~\cite{P}, where a similar construction gives bounds for the directed and multicolour Erd\H{o}s--Hajnal problems. We quote it as Theorem~\ref{thm:random}. In~\cite{P} there is a random symbol for every class of vertices and every vertex $y$ outside the class. It prescribes an arc or a colour between $y$ and the class. Here it prescribes the roles at both ends. This small change makes property~(ii) true, by a short argument with modules in Section~\ref{sec:cliques}. The rest of the paper is deterministic.
+
+% LEAN: release only after a clean build of ../lean and its check script have passed.
+\subsection*{Formal proof}
+Theorems~\ref{thm:pairs}, \ref{thm:fano}, \ref{thm:F} and~\ref{thm:host} are proved in Lean~4 with Mathlib. The code accompanies this paper. It includes the proof of Theorem~\ref{thm:random}, so the lower bounds do not rest on results that are only quoted. The code also proves the statements of Section~\ref{sec:remarks} on the triple system~$T$, on Steiner systems and on a triple system with eleven points. The upper bounds from~\cite{CHNP} are quoted and are not part of the formal proof. This concerns the bounds for $R(F^-,n)$, for the Fano plane and for $R(T,n)$, and hence also the statement that $G$ has fewer than $\exp(C(\log n)^2)$ vertices.
+
+\section{The construction}\label{sec:construction}
+
+Let $Q$ be a finite set with at least two elements. For integers $L$ and $m$ we consider a vertex set $V$ and the following data.
+\begin{itemize}
+\item Each $x\in V$ has a word $b(x)=(b_1(x),\ldots,b_L(x))\in[m]^L$. The elements of $[L]$ are called \emph{positions}.
+\item Each $x\in V$ has a role $\rho(S,x)\in Q$ for every set $S\subseteq[L]$.
+\item For every position $i$, every letter $v\in[m]$ and every $x\in V$ there is a \emph{symbol} $\xi(i,v,x)\in Q\times Q$.
+\end{itemize}
+
+\begin{theorem}[{\cite{P}}]\label{thm:random}
+There is $c>0$, depending only on $|Q|$, such that for all sufficiently large $n$ there are such data with $|V|\ge\exp(c(\log n)^2/\log\log n)$ and the following property. Every $n$ elements of $V$ contain elements $x_a$, $a\in Q$, for which there is a set $S\subseteq[L]$ such that for all $a\ne a'$
+\begin{enumerate}
+\item the words of $x_a$ and $x_{a'}$ agree in the positions in $S$ and in no others,
+\item $\rho(S,x_a)=a$,
+\item $\xi(i,b_i(x_a),x_{a'})=(a,a')$ for all $i\in[L]\setminus S$.
+\end{enumerate}
+\end{theorem}
+
+This is what Sections~3 to~6 of~\cite{P} prove, and it is stated there in Lean as \texttt{ConstructionTheorem}. In the notation of~\cite{P} the label set is $\Sigma=Q\times Q$ with the involution $(a,a')\mapsto(a',a)$, and in the template on $Q$ every pair $(a,a')$ with $a\ne a'$ has the label $(a,a')$. In~\cite{P} the template is assumed to have no cliques of three elements, but this is used only in Lemma~2.1 there, which we do not need. The data are random. The proof combines the spread sets of Alweiss, Lovett, Wu and Zhang~\cite{ALWZ} and of Lovett, Solomon and Zhang~\cite{LSZ} with a correlation inequality of Suen in a form due to Janson~\cite{Janson}.
+
+We now define the role graph. For $x\ne y$ in $V$ let $S(x,y)$ be the set of all positions in which $b(x)$ and $b(y)$ agree. Let $S=S(x,y)$, $a=\rho(S,x)$ and $a'=\rho(S,y)$. We join $x$ and $y$, and put $\lambda(x,y)=(a,a')$, if $a\ne a'$ and
+\begin{equation}\label{eq:rule}
+ \xi(i,b_i(x),y)=(a,a')\quad\text{and}\quad\xi(i,b_i(y),x)=(a',a)\qquad\text{for all }i\in[L]\setminus S .
+\end{equation}
+This is a role graph over $Q$. Theorem~\ref{thm:random} says that it has property~(i) of Theorem~\ref{thm:host}. Property~(ii) holds for all words, roles and symbols, as we show next.
+
+\section{Cliques}\label{sec:cliques}
+
+\begin{lemma}\label{lem:split}
+Let $K$ be a clique with at least two vertices in the role graph of Section~\ref{sec:construction}. Then there is a map $f:K\to Q$ that is not constant, such that $\lambda(x,y)=(f(x),f(y))$ for all $x,y\in K$ with $f(x)\ne f(y)$.
+\end{lemma}
+
+\begin{proof}
+We call a nonempty set $M\subseteq K$ a \emph{module} if for every $y\in K\setminus M$ the pair $\lambda(x,y)$ is the same for all $x\in M$. Sets with one element are modules.
+
+(a) \emph{For every position $i$ and every letter $v$, the set $M=\{x\in K:b_i(x)=v\}$ is a module if it is not empty.} Let $y\in K\setminus M$. Then $i\notin S(x,y)$ for $x\in M$, so $\lambda(x,y)=\xi(i,v,y)$ by~\eqref{eq:rule}. This does not depend on~$x$.
+
+(b) \emph{If two modules $M$ and $M'$ intersect, then $M\cup M'$ is a module.} For $y\in K\setminus(M\cup M')$ compare the elements of $M$ and of $M'$ with an element of $M\cap M'$.
+
+Consider the modules that are maximal among those different from $K$. They cover $K$.
+
+\emph{Suppose that two of them, $M\ne M'$, intersect.} By~(b) and maximality, $M\cup M'=K$. Choose $x_0\in K\setminus M$ and $y_0\in K\setminus M'$. Then $x_0\in M'$ and $y_0\in M$. For all $x\in K\setminus M$ and $y\in M$ we have
+\[
+ \lambda(x,y)=\lambda(x,y_0)=\lambda(x_0,y_0),
+\]
+first because $M$ is a module and does not contain $x$, and then because $M'$ is a module that contains $x$ and $x_0$ but not $y_0$. Let $\lambda(x_0,y_0)=(a,a')$. Then the map $f$ with the value $a$ on $K\setminus M$ and $a'$ on $M$ has the desired property.
+
+\emph{Suppose that no two of them intersect.} Then they form a partition of $K$ with at least two parts. Let $S_0$ be the set of the positions in which all words of $K$ agree, and put $f(x)=\rho(S_0,x)$. Let $i\notin S_0$. By~(a), the elements of $K$ with a given letter in position $i$ form a module. It is different from $K$, so it is contained in one of the parts. Therefore, if $x$ and $y$ lie in different parts, their words agree exactly in the positions in $S_0$, and $\lambda(x,y)=(f(x),f(y))$. In particular $f(x)\ne f(y)$, so $f$ is not constant.
+If $x$ and $x'$ lie in the same part, choose $y$ in another part. Since the part is a module, $\lambda(x,y)=\lambda(x',y)$, and so $f(x)=f(x')$. Thus $f(x)\ne f(y)$ only if $x$ and $y$ lie in different parts, and then $\lambda(x,y)=(f(x),f(y))$.
+\end{proof}
+
+Modules and the partition into maximal modules are classical tools, which go back to Gallai~\cite{Gallai}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:host}]
+Only~(ii) is left. We use induction on $|K|$. For $|K|=1$ there is nothing to show. Otherwise take $f$ from Lemma~\ref{lem:split}. Let $f(x)$ be the first letter of the word of $x$. The sets $\{x\in K:f(x)=a\}$ are smaller than $K$, so their elements have words by induction, which we append. We extend the shorter words by arbitrary letters to obtain equal lengths. If $f(x)\ne f(y)$, then the words of $x$ and $y$ differ in the first letter and $\lambda(x,y)=(f(x),f(y))$. If $f(x)=f(y)$, then the first difference is the one within the smaller set.
+\end{proof}
+
+\section{Hypergraphs}\label{sec:hypergraphs}
+
+Let $F$ be an $r$-uniform hypergraph with at least one edge, and take a role graph as in Theorem~\ref{thm:host} with $Q=V(F)$. Let $G$ be the hypergraph on the same vertices in which a set $e$ of $r$ vertices is an edge if there is a map $g:e\to V(F)$ such that
+\begin{equation}\label{eq:edge}
+ g(e)\text{ is an edge of }F\quad\text{and}\quad\lambda(x,y)=(g(x),g(y))\text{ for all }x\ne y\text{ in }e .
+\end{equation}
+In particular the vertices of $e$ are pairwise adjacent in the role graph. The map $g$ is determined by~$e$. So in an edge of $G$ every vertex has a fixed role.
+
+\begin{lemma}\label{lem:edge}
+Let $e$ be an edge of $G$ with the map $g$, let $e\subseteq K$, and let $f:K\to Q$ be such that $\lambda(x,y)=(f(x),f(y))$ for all $x\ne y$ in $e$ with $f(x)\ne f(y)$. Then $f$ is constant on $e$ or equal to $g$ on $e$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $f(x)\ne f(y)$ for some $x,y\in e$. Then $(f(x),f(y))=\lambda(x,y)=(g(x),g(y))$. Every other $z\in e$ satisfies $f(z)\ne f(x)$ or $f(z)\ne f(y)$, and in the same way we get $f(z)=g(z)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:pairs} and~\ref{thm:F}]
+Take $n$ vertices of $G$, and let $x_a$, $a\in V(F)$, be as in Theorem~\ref{thm:host}(i). If $e$ is a set of $r$ of them, then the only map $g$ with $\lambda(x,y)=(g(x),g(y))$ for all $x\ne y$ in $e$ is $x_a\mapsto a$. So $e$ is an edge of $G$ if and only if the corresponding set is an edge of $F$. The $x_a$ induce a copy of~$F$.
+
+Now let $H$ be a subhypergraph of $G$ that covers pairs. Since the vertices of every edge are pairwise adjacent in the role graph, $V(H)$ is a clique. By Theorem~\ref{thm:host}(ii) its vertices have words over $V(F)$ as in the definition of a lexicographic clique, and these words are different. Let $e$ be an edge of $H$ with the map $g$, and let $i$ be the first position in which the words of $e$ are not all equal. If two vertices $x,y\in e$ have different letters in position $i$, then this is the first position in which their words differ, so $\lambda(x,y)$ is the pair of these letters. Lemma~\ref{lem:edge}, applied to the letters in position $i$, shows that these letters are the values of $g$ on~$e$. By~\eqref{eq:edge} they form an edge of $F$. Hence the words of $e$ form an edge in a lexicographic power of $F$, and $H$ embeds in this power.
+
+This proves Theorem~\ref{thm:F}. Theorem~\ref{thm:pairs} is the case in which $F$ is a single edge.
+\end{proof}
+
+The proof uses less about $H$ than that it covers pairs. We say that $H$ is \emph{locally lexicographic} over $F$ if there is a role graph over $V(F)$ on the vertices of $H$ in which all cliques are lexicographic, and in which every edge of $H$ has a map $g$ as in~\eqref{eq:edge}. By construction $G$ and all its subhypergraphs have this property. So the lower bound for $R(H,n)$ in Theorem~\ref{thm:pairs} holds whenever $H$ is not locally lexicographic over an edge. This includes~$F^-$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:fano}]
+Suppose that $F^-$ is locally lexicographic over an edge. Then there are three roles, and $g$ is a bijection for every edge in~\eqref{eq:fano}. The set $\{1,2,3,4\}$ is a clique, and so is $K_z=\{1,2,3,4,z\}$ for $z\in\{a,b,c\}$. Let $f_z$ be the first letter on $K_z$ after deleting the initial positions in which all words of $K_z$ agree. By Lemma~\ref{lem:edge}, $f_z$ is constant or injective on every edge contained in $K_z$. It is not constant on $K_z$, and $\lambda(x,y)=(f_z(x),f_z(y))$ whenever $f_z(x)\ne f_z(y)$.
+
+The edges $a12$ and $a34$ cover $K_a$ and intersect. So $f_a$ is injective on one of them. By symmetry we may assume that this is $a12$. Let $\alpha,\beta,\gamma$ be the values of $f_a$ at $a,1,2$. These are the three roles. On $a34$ the map $f_a$ is constant or injective, so at $3$ and $4$ it has the values $\alpha,\alpha$ or $\beta,\gamma$ or $\gamma,\beta$. Exchanging $3$ with $4$ and $b$ with $c$, we may assume that the last case does not occur. Write $h=f_b$. The map $h$ is not constant on $\{1,2,3,4\}$, because otherwise it would be constant on $b13$ and hence on $K_b$.
+
+\emph{Case 1: $f_a(3)=f_a(4)=\alpha$.} For $j=3,4$ we have $\lambda(1,j)=(\beta,\alpha)$ and $\lambda(2,j)=(\gamma,\alpha)$. If $h(1)=h(2)$, then $h(j)\ne h(1)$ for some $j$, and we get $\beta=h(1)=h(2)=\gamma$, a contradiction. So $h(1)\ne h(2)$, and $h(1)=\beta$ and $h(2)=\gamma$ since $\lambda(1,2)=(\beta,\gamma)$. For $j=3,4$ the value $h(j)$ is different from $h(1)$ or from $h(2)$, and so $h(j)=\alpha$. Now $h$ is injective on $b13$ and on $b24$. The first gives $h(b)=\gamma$ and the second $h(b)=\beta$, a contradiction.
+
+\emph{Case 2: $f_a(3)=\beta$ and $f_a(4)=\gamma$.} Then $\lambda(x,y)=(\beta,\gamma)$ for all $x\in\{1,3\}$ and $y\in\{2,4\}$. Since $h$ is not constant on $\{1,2,3,4\}$, there are such $x,y$ with $h(x)\ne h(y)$, and so $h(x)=\beta$ and $h(y)=\gamma$. Let $\{x,x'\}=\{1,3\}$ and $\{y,y'\}=\{2,4\}$. If $h(x')\ne h(y)$, then $h(x')=\beta$. So $h(x')\in\{\beta,\gamma\}$, and similarly $h(y')\in\{\beta,\gamma\}$. The edge $bxx'$ gives $h(b)=\beta$ if $h(x')=\beta$, and $h(b)=\alpha$ if $h(x')=\gamma$. The edge $byy'$ gives $h(b)=\gamma$ if $h(y')=\gamma$, and $h(b)=\alpha$ if $h(y')=\beta$. Hence $h(b)=\alpha$, $h(x')=\gamma$ and $h(y')=\beta$. But then $h(x')\ne h(y')$, and $\lambda(x',y')=(\beta,\gamma)$ implies $h(x')=\beta$, a contradiction.
+\end{proof}
+
+\section{Remarks and questions}\label{sec:remarks}
+
+\subsection*{A triple system with a matching upper bound}
+We describe the triple system $T$ from the introduction. Let $B$ be the second lexicographic power of an edge. Its nine vertices are the words of length two over $\{1,2,3\}$. Let $u=11$ and $v=21$. Remove from $B$ the three edges that contain $u$ and $v$, add a new vertex $u'$ and all triples $u'xy$ such that $uxy$ is one of the remaining edges, and add the edge $uu'v$. The result is~$T$.
+
+Conlon, He, Nie and Post call this operation a doubling. They proved that a triple system obtained by one doubling from a triple system that embeds in a lexicographic power of an edge has Ramsey number at most $\exp(C(\log n)^2)$~\cite[Corollary~3.4.1]{CHNP}. So $R(T,n)\le\exp(C(\log n)^2)$. It remains to show that $T$ covers pairs and does not embed in a lexicographic power of an edge.
+
+In $B$ without the three edges, $uv$ is the only pair that is not covered. So $T$ covers pairs. Suppose that $T$ embeds in a lexicographic power of an edge. If two edges share two vertices, then their words split at the same position, and their third vertices have the same letter there. The edges that contain one word with each first letter, and those obtained from them by replacing $u$ by $u'$, are connected in this way. So they all split at the same position $i$. In position $i$ the vertices $u$ and $u'$ have the same letter, and $v$ has a different one, namely that of $22$ and $23$. As the words of $u$, $u'$ and $v$ agree before position $i$, they do not form an edge, a contradiction.
+
+\subsection*{Steiner systems}
+\emph{If a Steiner system in which every two of $v$ points lie in exactly one block of size $r\ge3$ embeds in a lexicographic power of an edge, then $v$ is a power of $r$.} Let $v>1$, and consider the first position in which the words of the points are not all equal. Let $X_1,\ldots,X_r$ be the classes of points with the same letter there. A block that meets two classes meets each class in exactly one point. As every pair in $X_i\times X_j$ lies in exactly one block, $|X_i||X_j|$ is the number of these blocks for all $i\ne j$. It is positive for some $i\ne j$, hence for all. Since $r\ge3$, all classes have the same size. The other blocks form Steiner systems on the classes, and the claim follows by induction. The affine plane of order three, with $v=9$, does embed.
+
+\subsection*{Limits of the method}
+Our argument does not exclude every triple system outside the lexicographic powers of an edge from $G$. The triple system on the points $0,1,\ldots,10$ with the edges
+\[
+ 013,\ 024,\ 125,\ 456,\ 357,\ 168,\ 079,\ \{5,9,10\},\ 269,\ \{7,8,10\}
+\]
+does not embed in such a power, but it is locally lexicographic. We do not know whether $G$ contains it. For the first property one shows that every colouring with the colours $0,1,2$ in which every edge has one colour or three is constant. An edge has one colour or three if and only if its colours add up to $0$ modulo~$3$, so this is a small system of linear equations. For the second property, a role graph is given in the code.
+
+\subsection*{Questions}
+\begin{enumerate}
+\item[1.] What is the order of $\log R(F^-,n)$? It lies between $(\log n)^2/\log\log n$ and $(\log n)^2$.
+\item[2.] Is $R(H,n)\ge\exp((\log n)^{2-o(1)})$ for every $H$ that does not embed in a lexicographic power of an edge?
+\end{enumerate}
+
+\section*{Note on AI assistance}
+AI systems (Anthropic Claude and OpenAI Codex) found the proofs, wrote the Lean formalization, searched the literature and wrote this paper. No person has checked the arguments. The literature search, last repeated on 22 December 2026, was not exhaustive.
+
+\begin{thebibliography}{99}
+\bibitem{ALWZ} R. Alweiss, S. Lovett, K. Wu and J. Zhang, Improved bounds for the sunflower lemma, \emph{Ann. of Math. (2)} 194 (2021), 795--815, \href{https://arxiv.org/abs/1908.08483}{arXiv:1908.08483}.
+\bibitem{CFGHMSV} D. Conlon, J. Fox, B. Gunby, X. He, D. Mubayi, A. Suk and J. Verstra\"ete, On off-diagonal hypergraph Ramsey numbers, \emph{Int. Math. Res. Not. IMRN} 2025, no.~11, rnaf122, \href{https://arxiv.org/abs/2404.02021}{arXiv:2404.02021}.
+\bibitem{CFGHMSVY} D. Conlon, J. Fox, B. Gunby, X. He, D. Mubayi, A. Suk, J. Verstra\"ete and H.-H. H. Yu, When are off-diagonal hypergraph Ramsey numbers polynomial?, \emph{Proc. Amer. Math. Soc.} 153 (2025), 4605--4617, \href{https://arxiv.org/abs/2411.13812}{arXiv:2411.13812}.
+\bibitem{CHNP} D. Conlon, X. He, J. Nie and L. Post, New bounds for off-diagonal hypergraph Ramsey numbers, \href{https://arxiv.org/abs/2610.14829v1}{arXiv:2610.14829v1} (2026).
+\bibitem{DL} L. Dai and Q. Lin, Tight connectivity and shadow densities in generalized Erd\H{o}s--Rogers problems, \href{https://arxiv.org/abs/2607.00732v2}{arXiv:2607.00732v2} (2026).
+\bibitem{EH72} P. Erd\H{o}s and A. Hajnal, On Ramsey like theorems. Problems and results, in \emph{Combinatorics (Proc. Conf. Combinatorial Math., Oxford, 1972)}, Inst. Math. Appl., 1972, 123--140.
+\bibitem{Gallai} T. Gallai, Transitiv orientierbare Graphen, \emph{Acta Math. Acad. Sci. Hungar.} 18 (1967), 25--66.
+\bibitem{GHL} L. Gishboliner, S. Hajebi and X. Li, Off-diagonal Ramsey numbers of 3-graphs, \href{https://arxiv.org/abs/2610.32644v3}{arXiv:2610.32644v3} (2026). Version~2, of 16 November 2026, is entitled \href{https://arxiv.org/abs/2610.32644v2}{Off-diagonal hypergraph Ramsey numbers}.
+\bibitem{Hajebi} S. Hajebi, Lexicographic amplification for directed hypergraphs, \href{https://arxiv.org/abs/2612.06264v2}{arXiv:2612.06264v2} (2026).
+\bibitem{HN} X. He and J. Nie, Generalized Erd\H{o}s--Rogers problems for hypergraphs, \emph{European J. Combin.} 135 (2026), 104372, \href{https://arxiv.org/abs/2504.03138}{arXiv:2504.03138}.
+\bibitem{HNPV} X. He, J. Nie, L. Post and J. Verstra\"ete, Hypergraph Ramsey numbers with quasipolynomial growth rate, \href{https://arxiv.org/abs/2603.16069}{arXiv:2603.16069} (2026).
+\bibitem{HNWY} X. He, J. Nie, Y. Wigderson and H.-H. Yu, Off-diagonal Ramsey numbers for linear hypergraphs, \emph{Combin. Probab. Comput.} 35 (2026), 554--567, \href{https://arxiv.org/abs/2507.05641}{arXiv:2507.05641}.
+\bibitem{Janson} S. Janson, New versions of Suen's correlation inequality, \emph{Random Structures Algorithms} 13 (1998), 467--483.
+\bibitem{LSZ} S. Lovett, N. Solomon and J. Zhang, From DNF compression to sunflower theorems via regularity, in \emph{34th Computational Complexity Conference (CCC 2019)}, LIPIcs 137, 2019, 5:1--5:14.
+\bibitem{P} S. Premkrishna, The directed and multicolour Erd\H{o}s--Hajnal problems (2026), paper and Lean proof at \href{https://github.com/ShrishPremkrishna/erdos-hajnal-directed-multicolour}{github.com/ShrishPremkrishna/erdos-hajnal-directed-multicolour}.
+\end{thebibliography}
+\end{document}

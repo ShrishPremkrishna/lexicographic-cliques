@@ -1,0 +1,19 @@
+name = "LexicographicCliques"
+version = "1.0.0"
+defaultTargets = ["LexicographicCliques"]
+
+[leanOptions]
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc2"
+
+[[lean_lib]]
+name = "LexicographicCliques"
+
+# The construction, copied without changes from the paper on the Erdős–Hajnal problems.
+[[lean_lib]]
+name = "ErdosHajnal"

@@ -1,0 +1,99 @@
+hostTheorem : HostTheorem
+hypergraphTheorem : HypergraphTheorem
+ramseyTheorem : RamseyTheorem
+pairTheorem : PairTheorem
+fanoTheorem : FanoTheorem
+def LexicographicCliques.HostTheorem : Prop :=
+∀ (Q : Type) [Finite Q] [Nontrivial Q],
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∃ N R,
+          Real.exp (c * Real.log ↑n ^ 2 / Real.log (Real.log ↑n)) ≤ ↑N ∧
+            (∀ (A : Finset (Fin N)),
+                A.card = n → ∃ x, (∀ (a : Q), x a ∈ A) ∧ ∀ (a c : Q), a ≠ c → R.label (x a) (x c) = some (a, c)) ∧
+              ∀ (C : Set (Fin N)), R.IsClique C → R.IsLexicographic C
+def LexicographicCliques.HypergraphTheorem : Prop :=
+∀ (r : ℕ) (U : Type) [Finite U] (F : Hypergraph r U),
+  2 ≤ r →
+    F.edges.Nonempty →
+      ∃ c,
+        0 < c ∧
+          ∀ᶠ (n : ℕ) in Filter.atTop,
+            ∃ N G,
+              Real.exp (c * Real.log ↑n ^ 2 / Real.log (Real.log ↑n)) ≤ ↑N ∧
+                (∀ (A : Finset (Fin N)), A.card = n → ∃ φ, (∀ (u : U), φ u ∈ A) ∧ G.IsInducedCopy F φ) ∧
+                  G.IsLocallyLexicographic F ∧
+                    ∀ (W : Type) (H : Hypergraph r W), H.CoversPairs → (∃ φ, G.IsCopy H φ) → H.IsLexicographic F
+def LexicographicCliques.RamseyTheorem : Prop :=
+∀ (r : ℕ),
+  2 ≤ r →
+    ∃ c,
+      0 < c ∧
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          ∀ (W : Type) (H : Hypergraph r W),
+            ¬H.IsLocallyLexicographic (Hypergraph.edge r) →
+              ∀ (N : ℕ), H.Arrows n N → Real.exp (c * Real.log ↑n ^ 2 / Real.log (Real.log ↑n)) ≤ ↑N
+def LexicographicCliques.PairTheorem : Prop :=
+∀ (r : ℕ),
+  2 ≤ r →
+    ∃ c,
+      0 < c ∧
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          ∀ (W : Type) (H : Hypergraph r W),
+            H.CoversPairs →
+              ¬H.IsLexicographic (Hypergraph.edge r) →
+                ∀ (N : ℕ), H.Arrows n N → Real.exp (c * Real.log ↑n ^ 2 / Real.log (Real.log ↑n)) ≤ ↑N
+def LexicographicCliques.FanoTheorem : Prop :=
+∃ c,
+  0 < c ∧
+    ∀ᶠ (n : ℕ) in Filter.atTop,
+      ∀ (N : ℕ), fanoMinus.Arrows n N → Real.exp (c * Real.log ↑n ^ 2 / Real.log (Real.log ↑n)) ≤ ↑N
+'LexicographicCliques.hostTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LexicographicCliques.hypergraphTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LexicographicCliques.ramseyTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LexicographicCliques.pairTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LexicographicCliques.fanoTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+tenPointTheorem : TenPointTheorem
+steinerTheorem : SteinerTheorem
+affinePlaneTheorem : AffinePlaneTheorem
+elevenPointTheorem : ElevenPointTheorem
+def LexicographicCliques.TenPointTheorem : Prop :=
+square.IsLexicographic (edge 3) ∧ tenPoints.CoversPairs ∧ ¬tenPoints.IsLexicographic (edge 3)
+def LexicographicCliques.SteinerTheorem : Prop :=
+∀ (r : ℕ) (W : Type) [Finite W] [Nonempty W] (H : Hypergraph r W),
+  3 ≤ r → H.IsSteiner → H.IsLexicographic (edge r) → ∃ k, Nat.card W = r ^ k
+def LexicographicCliques.AffinePlaneTheorem : Prop :=
+affinePlane.IsSteiner ∧ affinePlane.IsLexicographic (edge 3)
+def LexicographicCliques.ElevenPointTheorem : Prop :=
+¬elevenPoints.IsLexicographic (edge 3) ∧ elevenPoints.IsLocallyLexicographic (edge 3)
+def LexicographicCliques.Hypergraph.square : Hypergraph 3 (Fin 3 × Fin 3) :=
+{ edges := {e | e.card = 3 ∧ ((∀ x ∈ e, ∀ y ∈ e, x ≠ y → x.1 ≠ y.1) ∨ ∀ x ∈ e, ∀ y ∈ e, x.1 = y.1)},
+  card_edge := square._proof_1 }
+def LexicographicCliques.Hypergraph.doubling.{u_1} : {W : Type u_1} →
+  [DecidableEq W] → Hypergraph 3 W → (u v : W) → u ≠ v → Hypergraph 3 (Option W) :=
+fun {W} [DecidableEq W] H u v huv =>
+  {
+    edges :=
+      {e |
+        (∃ f ∈ H.edges,
+            ¬(u ∈ f ∧ v ∈ f) ∧
+              (e = Finset.map Function.Embedding.some f ∨
+                u ∈ f ∧ e = insert none (Finset.map Function.Embedding.some (f.erase u)))) ∨
+          e = {some u, none, some v}},
+    card_edge := ⋯ }
+def LexicographicCliques.Hypergraph.tenPoints : Hypergraph 3 (Option (Fin 3 × Fin 3)) :=
+square.doubling (0, 0) (1, 0) tenPoints._proof_2
+def LexicographicCliques.Hypergraph.IsSteiner.{u_1} : {r : ℕ} → {W : Type u_1} → Hypergraph r W → Prop :=
+fun {r} {W} H => ∀ (v w : W), v ≠ w → ∃! e, e ∈ H.edges ∧ v ∈ e ∧ w ∈ e
+def LexicographicCliques.Hypergraph.affinePlane : Hypergraph 3 (Fin 3 × Fin 3) :=
+{ edges := {e | e.card = 3 ∧ ∑ x ∈ e, x = 0}, card_edge := affinePlane._proof_1 }
+def LexicographicCliques.Hypergraph.elevenPoints : Hypergraph 3 (Fin 11) :=
+{
+  edges :=
+    {{0, 1, 3}, {0, 2, 4}, {1, 2, 5}, {4, 5, 6}, {3, 5, 7}, {1, 6, 8}, {0, 7, 9}, {5, 9, 10}, {2, 6, 9}, {7, 8, 10}},
+  card_edge := elevenPoints._proof_2 }
+'LexicographicCliques.tenPointTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LexicographicCliques.steinerTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LexicographicCliques.affinePlaneTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LexicographicCliques.elevenPointTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
